@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\IssueController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -12,5 +13,10 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/logout', [AuthController::class, 'logout']);
+
+        // Issues
+        Route::apiResource('issues', IssueController::class);
+        Route::patch('/issues/{issue}/status', [IssueController::class, 'updateStatus']);
+        Route::patch('/issues/{issue}/assign', [IssueController::class, 'assign'])->middleware('role:admin');
     });
 });
