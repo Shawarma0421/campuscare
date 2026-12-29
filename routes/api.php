@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AnalyticsController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CommentController;
@@ -30,6 +31,10 @@ Route::prefix('v1')->group(function () {
         Route::get('/issues/{issue}/comments', [CommentController::class, 'index']);
         Route::post('/issues/{issue}/comments', [CommentController::class, 'store'])->middleware('throttle:30,1');
         Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
+
+        // Dashboards
+        Route::get('/staff/counts', [AnalyticsController::class, 'staffCounts'])->middleware('role:staff,admin');
+        Route::get('/admin/analytics', [AnalyticsController::class, 'admin'])->middleware('role:admin');
 
         // Admin: manage categories and departments
         Route::middleware('role:admin')->group(function () {
