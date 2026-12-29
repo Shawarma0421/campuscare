@@ -32,4 +32,3 @@ auth.json
 
 /database/*.sqlite
 /bootstrap/cache/*.php
-/storage/*
