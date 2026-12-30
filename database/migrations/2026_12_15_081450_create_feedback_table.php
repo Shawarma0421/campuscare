@@ -20,7 +20,10 @@ return new class extends Migration
             $table->unique(['issue_id', 'user_id']);
         });
 
-        DB::statement('ALTER TABLE feedback ADD CONSTRAINT chk_feedback_rating CHECK (rating BETWEEN 1 AND 5)');
+        // SQLite (used by the test suite) does not support ADD CONSTRAINT
+        if (DB::getDriverName() !== 'sqlite') {
+            DB::statement('ALTER TABLE feedback ADD CONSTRAINT chk_feedback_rating CHECK (rating BETWEEN 1 AND 5)');
+        }
     }
 
     public function down(): void
