@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Api\V1\AnalyticsController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\BookmarkController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CommentController;
 use App\Http\Controllers\Api\V1\DepartmentController;
+use App\Http\Controllers\Api\V1\FeedbackController;
 use App\Http\Controllers\Api\V1\IssueController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +28,15 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('issues', IssueController::class);
         Route::patch('/issues/{issue}/status', [IssueController::class, 'updateStatus']);
         Route::patch('/issues/{issue}/assign', [IssueController::class, 'assign'])->middleware('role:admin');
+
+        // Follow / unfollow issues
+        Route::get('/bookmarks', [BookmarkController::class, 'index']);
+        Route::put('/issues/{issue}/bookmark', [BookmarkController::class, 'store']);
+        Route::delete('/issues/{issue}/bookmark', [BookmarkController::class, 'destroy']);
+
+        // Feedback on resolved issues
+        Route::get('/issues/{issue}/feedback', [FeedbackController::class, 'show']);
+        Route::post('/issues/{issue}/feedback', [FeedbackController::class, 'store'])->middleware('throttle:10,1');
 
         // Comments
         Route::get('/issues/{issue}/comments', [CommentController::class, 'index']);
