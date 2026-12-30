@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\CommentController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\FeedbackController;
 use App\Http\Controllers\Api\V1\IssueController;
+use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -47,8 +48,10 @@ Route::prefix('v1')->group(function () {
         Route::get('/staff/counts', [AnalyticsController::class, 'staffCounts'])->middleware('role:staff,admin');
         Route::get('/admin/analytics', [AnalyticsController::class, 'admin'])->middleware('role:admin');
 
-        // Admin: manage categories and departments
+        // Admin: manage users, categories and departments
         Route::middleware('role:admin')->group(function () {
+            Route::get('/users', [UserController::class, 'index']);
+            Route::patch('/users/{user}', [UserController::class, 'update']);
             Route::apiResource('categories', CategoryController::class)->except(['index', 'show']);
             Route::apiResource('departments', DepartmentController::class)->except(['index', 'show']);
         });
