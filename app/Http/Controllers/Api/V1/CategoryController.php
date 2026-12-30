@@ -30,7 +30,7 @@ class CategoryController extends Controller
     // POST /api/v1/categories (admin)
     public function store(CategoryRequest $request): JsonResponse
     {
-    $category = Category::create($request->validated())->refresh();
+        $category = Category::create($request->validated())->refresh();
 
         return (new CategoryResource($category))->response()->setStatusCode(201);
     }

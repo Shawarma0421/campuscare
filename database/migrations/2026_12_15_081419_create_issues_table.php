@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreignId('category_id')->constrained()->restrictOnDelete();
             $table->enum('priority', ['high', 'medium', 'low'])->default('medium');
             $table->enum('status', ['submitted', 'acknowledged', 'assigned', 'in_progress', 'resolved', 'closed'])
-                  ->default('submitted');
+                ->default('submitted');
             $table->string('location_building', 100);
             $table->string('location_floor', 20)->nullable();
             $table->string('location_room', 100)->nullable();

@@ -19,12 +19,12 @@ class CategoryRequest extends FormRequest
         $required = $this->isMethod('post') ? 'required' : 'sometimes';
 
         return [
-            'name'             => [$required, 'string', 'max:100', Rule::unique('categories', 'name')->ignore($this->route('category'))],
-            'description'      => ['nullable', 'string', 'max:1000'],
-            'icon'             => ['nullable', 'string', 'max:100'],
-            'color_code'       => ['nullable', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'name' => [$required, 'string', 'max:100', Rule::unique('categories', 'name')->ignore($this->route('category'))],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'icon' => ['nullable', 'string', 'max:100'],
+            'color_code' => ['nullable', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'default_priority' => ['sometimes', Rule::in(Issue::PRIORITIES)],
-            'is_active'        => ['sometimes', 'boolean'],
+            'is_active' => ['sometimes', 'boolean'],
         ];
     }
 }
