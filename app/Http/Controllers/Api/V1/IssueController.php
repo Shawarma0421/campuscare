@@ -30,13 +30,13 @@ class IssueController extends Controller
         Gate::authorize('viewAny', Issue::class);
 
         $filters = $request->validate([
-            'status'         => ['nullable', Rule::in(Issue::STATUSES)],
-            'priority'       => ['nullable', Rule::in(Issue::PRIORITIES)],
-            'category_id'    => ['nullable', 'integer'],
-            'search'         => ['nullable', 'string', 'max:100'],
-            'mine'           => ['nullable', 'boolean'],
+            'status' => ['nullable', Rule::in(Issue::STATUSES)],
+            'priority' => ['nullable', Rule::in(Issue::PRIORITIES)],
+            'category_id' => ['nullable', 'integer'],
+            'search' => ['nullable', 'string', 'max:100'],
+            'mine' => ['nullable', 'boolean'],
             'assigned_to_me' => ['nullable', 'boolean'],
-            'per_page'       => ['nullable', 'integer', 'min:1', 'max:50'],
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
 
         $issues = Issue::query()
@@ -74,15 +74,15 @@ class IssueController extends Controller
             $issue->history()->create([
                 'changed_by' => $user->id,
                 'new_status' => 'submitted',
-                'note'       => 'Issue reported',
+                'note' => 'Issue reported',
             ]);
 
             foreach ($request->file('photos', []) as $photo) {
                 $issue->attachments()->create([
-                    'filename'    => $photo->getClientOriginalName(),
-                    'filepath'    => $photo->store("issues/{$issue->id}", 'local'), // private storage
-                    'file_type'   => $photo->getMimeType(),
-                    'file_size'   => $photo->getSize(),
+                    'filename' => $photo->getClientOriginalName(),
+                    'filepath' => $photo->store("issues/{$issue->id}", 'local'), // private storage
+                    'file_type' => $photo->getMimeType(),
+                    'file_size' => $photo->getSize(),
                     'uploaded_by' => $user->id,
                 ]);
             }
@@ -136,7 +136,7 @@ class IssueController extends Controller
                 'changed_by' => $request->user()->id,
                 'old_status' => $oldStatus,
                 'new_status' => $newStatus,
-                'note'       => $request->validated('note'),
+                'note' => $request->validated('note'),
             ]);
         });
 
@@ -159,7 +159,7 @@ class IssueController extends Controller
                     'changed_by' => $request->user()->id,
                     'old_status' => $oldStatus,
                     'new_status' => 'assigned',
-                    'note'       => 'Assigned to staff',
+                    'note' => 'Assigned to staff',
                 ]);
             }
 
@@ -187,9 +187,9 @@ class IssueController extends Controller
     private function audit(Request $request, string $action, string $details): void
     {
         AuditLog::create([
-            'user_id'    => $request->user()->id,
-            'action'     => $action,
-            'details'    => $details,
+            'user_id' => $request->user()->id,
+            'action' => $action,
+            'details' => $details,
             'ip_address' => $request->ip(),
             'user_agent' => $request->userAgent(),
         ]);

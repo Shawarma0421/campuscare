@@ -16,7 +16,7 @@ class AssignIssueRequest extends FormRequest
     {
         return [
             // Can only assign to an active staff member
-            'assigned_to'   => ['nullable', Rule::exists('users', 'id')->where('role', 'staff')->where('status', 'active')],
+            'assigned_to' => ['nullable', Rule::exists('users', 'id')->where('role', 'staff')->where('status', 'active')],
             'department_id' => ['nullable', 'exists:departments,id'],
         ];
     }

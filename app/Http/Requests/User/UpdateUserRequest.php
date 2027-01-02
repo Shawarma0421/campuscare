@@ -15,8 +15,8 @@ class UpdateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'role'          => ['sometimes', Rule::in(['student', 'staff', 'admin'])],
-            'status'        => ['sometimes', Rule::in(['active', 'pending', 'disabled'])],
+            'role' => ['sometimes', Rule::in(['student', 'staff', 'admin'])],
+            'status' => ['sometimes', Rule::in(['active', 'pending', 'disabled'])],
             'department_id' => ['sometimes', 'nullable', 'exists:departments,id'],
         ];
     }

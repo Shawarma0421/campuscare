@@ -14,6 +14,7 @@ class Issue extends Model
     use HasFactory, SoftDeletes;
 
     public const STATUSES = ['submitted', 'acknowledged', 'assigned', 'in_progress', 'resolved', 'closed'];
+
     public const PRIORITIES = ['high', 'medium', 'low'];
 
     // reporter_id is set through the relationship: $user->reportedIssues()->create([...])

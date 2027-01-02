@@ -17,9 +17,9 @@ class DepartmentRequest extends FormRequest
         $required = $this->isMethod('post') ? 'required' : 'sometimes';
 
         return [
-            'name'         => [$required, 'string', 'max:100', Rule::unique('departments', 'name')->ignore($this->route('department'))],
-            'email'        => ['nullable', 'email', 'max:255'],
-            'sla_hours'    => ['sometimes', 'integer', 'min:1', 'max:720'],
+            'name' => [$required, 'string', 'max:100', Rule::unique('departments', 'name')->ignore($this->route('department'))],
+            'email' => ['nullable', 'email', 'max:255'],
+            'sla_hours' => ['sometimes', 'integer', 'min:1', 'max:720'],
             'head_user_id' => ['nullable', Rule::exists('users', 'id')->whereIn('role', ['staff', 'admin'])],
         ];
     }

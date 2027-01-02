@@ -22,7 +22,7 @@ class AuthController extends Controller
         $user->save();
 
         return response()->json([
-            'user'  => new UserResource($user),
+            'user' => new UserResource($user),
             'token' => $user->createToken('api')->plainTextToken,
         ], 201);
     }
@@ -44,7 +44,7 @@ class AuthController extends Controller
         }
 
         return response()->json([
-            'user'  => new UserResource($user),
+            'user' => new UserResource($user),
             'token' => $user->createToken('api')->plainTextToken,
         ]);
     }

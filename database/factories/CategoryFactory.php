@@ -9,7 +9,7 @@ class CategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => ucfirst(fake()->unique()->word()) . ' ' . fake()->numberBetween(1, 999),
+            'name' => ucfirst(fake()->unique()->word()).' '.fake()->numberBetween(1, 999),
             'description' => fake()->sentence(),
             'icon' => 'tag',
             'color_code' => fake()->hexColor(),
