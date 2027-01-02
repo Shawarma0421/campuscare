@@ -13,6 +13,7 @@ class CommentResource extends JsonResource
             'id' => $this->id,
             'body' => $this->body,
             'is_internal' => $this->is_internal,
+            'is_hidden' => $this->hidden_at !== null, // only admins ever receive hidden comments
             'user' => $this->whenLoaded('user', fn () => $this->user?->only(['id', 'name', 'role'])),
             'can' => [
                 'delete' => (bool) $request->user()?->can('delete', $this->resource),

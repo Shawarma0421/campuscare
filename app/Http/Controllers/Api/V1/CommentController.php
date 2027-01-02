@@ -25,6 +25,8 @@ class CommentController extends Controller
             ->with('user')
             // Students never receive internal staff notes
             ->when(! $request->user()->can('viewInternal', Comment::class), fn ($q) => $q->where('is_internal', false))
+            // Only admins can still see comments they have hidden
+            ->when(! $request->user()->isAdmin(), fn ($q) => $q->whereNull('hidden_at'))
             ->oldest()
             ->get();
 
@@ -51,6 +53,26 @@ class CommentController extends Controller
         return (new CommentResource($comment->load('user')))
             ->response()
             ->setStatusCode(201);
+    }
+
+    // PATCH /api/v1/comments/{comment}/moderation  (admin only, body: {"hidden": true|false})
+    public function moderate(Request $request, Comment $comment): CommentResource
+    {
+        Gate::authorize('moderate-comments');
+
+        $hidden = $request->validate(['hidden' => ['required', 'boolean']])['hidden'];
+
+        $comment->forceFill(['hidden_at' => $hidden ? now() : null])->save();
+
+        AuditLog::create([
+            'user_id' => $request->user()->id,
+            'action' => $hidden ? 'comment.hidden' : 'comment.unhidden',
+            'details' => "Comment #{$comment->id} on issue #{$comment->issue_id}",
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+        ]);
+
+        return new CommentResource($comment->load('user'));
     }
 
     // DELETE /api/v1/comments/{comment}
