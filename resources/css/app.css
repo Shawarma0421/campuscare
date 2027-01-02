@@ -1,9 +1,43 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@source '../js';
 
+/* Colours taken from CampusCare_UI_Prototype.html */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: Inter, 'Segoe UI', Arial, ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy: #122b3b;
+    --color-navy2: #193a49;
+    --color-ink: #162c3c;
+    --color-muted: #657780;
+    --color-soft: #f5f7f8;
+    --color-line: #e2e9ec;
+    --color-teal: #087d79;
+    --color-mint: #e3f6f1;
+    --color-brand-blue: #2466b1;
+    --color-amber: #a96511;
+    --color-brand-red: #b84746;
+    --color-brand-green: #168161;
+}
+
+/* Reusable styles so every page looks the same */
+@layer components {
+    .input {
+        @apply mt-1 block w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-teal focus:ring-2 focus:ring-teal/20;
+    }
+    .label {
+        @apply block text-sm font-medium text-ink;
+    }
+    .field-error {
+        @apply mt-1 text-xs text-brand-red;
+    }
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-lg bg-teal px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal/90 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+    .btn-secondary {
+        @apply inline-flex items-center justify-center rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-ink hover:bg-soft;
+    }
+    .card {
+        @apply rounded-[14px] border border-line bg-white p-5;
+    }
 }
