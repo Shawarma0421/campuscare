@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AnalyticsController;
+use App\Http\Controllers\Api\V1\AuditLogController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BookmarkController;
 use App\Http\Controllers\Api\V1\CategoryController;
@@ -9,6 +10,8 @@ use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\FeedbackController;
 use App\Http\Controllers\Api\V1\IssueController;
 use App\Http\Controllers\Api\V1\NotificationController;
+use App\Http\Controllers\Api\V1\ProfileController;
+use App\Http\Controllers\Api\V1\SettingController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +28,10 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/logout', [AuthController::class, 'logout']);
+
+        // Own profile
+        Route::patch('/profile', [ProfileController::class, 'update']);
+        Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:5,1');
 
         // Issues
         Route::apiResource('issues', IssueController::class);
@@ -55,10 +62,13 @@ Route::prefix('v1')->group(function () {
         Route::get('/staff/counts', [AnalyticsController::class, 'staffCounts'])->middleware('role:staff,admin');
         Route::get('/admin/analytics', [AnalyticsController::class, 'admin'])->middleware('role:admin');
 
-        // Admin: manage users, categories and departments
+        // Admin: users, audit log, settings, categories and departments
         Route::middleware('role:admin')->group(function () {
             Route::get('/users', [UserController::class, 'index']);
             Route::patch('/users/{user}', [UserController::class, 'update']);
+            Route::get('/audit-logs', [AuditLogController::class, 'index']);
+            Route::get('/settings', [SettingController::class, 'index']);
+            Route::patch('/settings/{setting:key}', [SettingController::class, 'update']);
             Route::apiResource('categories', CategoryController::class)->except(['index', 'show']);
             Route::apiResource('departments', DepartmentController::class)->except(['index', 'show']);
         });
