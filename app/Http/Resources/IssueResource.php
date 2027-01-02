@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Feedback;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -41,6 +42,11 @@ class IssueResource extends JsonResource
                 'assign' => (bool) $user?->can('assign', $this->resource),
                 'delete' => (bool) $user?->can('delete', $this->resource),
             ],
+            // Only on single-issue responses (the detail page), so the issue list doesn't run extra queries
+            $this->mergeWhen($user !== null && $request->route('issue') !== null, fn () => [
+                'is_following' => $this->bookmarkedBy()->whereKey($user->id)->exists(),
+                'can_rate' => $user->can('create', [Feedback::class, $this->resource]),
+            ]),
             'resolved_at' => $this->resolved_at,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
