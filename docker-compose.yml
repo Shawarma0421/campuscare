@@ -28,6 +28,8 @@ services:
     environment:
       <<: *app-env
       RUN_MIGRATIONS: "true"
+    volumes:
+      - app-storage:/var/www/html/storage/app # uploaded photos and backups survive rebuilds
     depends_on:
       mysql:
         condition: service_healthy
@@ -41,6 +43,19 @@ services:
     command: php artisan queue:work --tries=3
     environment:
       <<: *app-env
+    depends_on:
+      - app
+
+  scheduler:
+    build:
+      context: .
+      target: app
+    command: php artisan schedule:work # daily auto-close and backup
+    user: www-data
+    environment:
+      <<: *app-env
+    volumes:
+      - app-storage:/var/www/html/storage/app
     depends_on:
       - app
 
@@ -75,3 +90,4 @@ services:
 
 volumes:
   mysql-data:
+  app-storage:
