@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\CommentController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\FeedbackController;
 use App\Http\Controllers\Api\V1\IssueController;
+use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,12 @@ Route::prefix('v1')->group(function () {
         Route::get('/issues/{issue}/comments', [CommentController::class, 'index']);
         Route::post('/issues/{issue}/comments', [CommentController::class, 'store'])->middleware('throttle:30,1');
         Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
+
+        // Notifications
+        Route::get('/notifications', [NotificationController::class, 'index']);
+        Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount']);
+        Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+        Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead']);
 
         // Dashboards
         Route::get('/staff/counts', [AnalyticsController::class, 'staffCounts'])->middleware('role:staff,admin');
