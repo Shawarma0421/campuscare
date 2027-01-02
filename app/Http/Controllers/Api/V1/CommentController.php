@@ -43,8 +43,8 @@ class CommentController extends Controller
         }
 
         $comment = $issue->comments()->create([
-            'user_id'     => $request->user()->id,
-            'body'        => $request->validated('body'),
+            'user_id' => $request->user()->id,
+            'body' => $request->validated('body'),
             'is_internal' => $isInternal,
         ]);
 
@@ -63,9 +63,9 @@ class CommentController extends Controller
         // Brief: admins moderate comments, so record it when an admin removes someone else's comment
         if ($request->user()->id !== $comment->user_id) {
             AuditLog::create([
-                'user_id'    => $request->user()->id,
-                'action'     => 'comment.moderated',
-                'details'    => "Comment #{$comment->id} on issue #{$comment->issue_id} removed",
+                'user_id' => $request->user()->id,
+                'action' => 'comment.moderated',
+                'details' => "Comment #{$comment->id} on issue #{$comment->issue_id} removed",
                 'ip_address' => $request->ip(),
                 'user_agent' => $request->userAgent(),
             ]);

@@ -17,7 +17,7 @@ class UpdateIssueStatusRequest extends FormRequest
     {
         return [
             'status' => ['required', Rule::in(Issue::STATUSES)],
-            'note'   => ['nullable', 'string', 'max:1000'],
+            'note' => ['nullable', 'string', 'max:1000'],
         ];
     }
 }

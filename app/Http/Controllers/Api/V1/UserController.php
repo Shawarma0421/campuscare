@@ -18,9 +18,9 @@ class UserController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $filters = $request->validate([
-            'role'     => ['nullable', Rule::in(['student', 'staff', 'admin'])],
-            'status'   => ['nullable', Rule::in(['active', 'pending', 'disabled'])],
-            'search'   => ['nullable', 'string', 'max:100'],
+            'role' => ['nullable', Rule::in(['student', 'staff', 'admin'])],
+            'status' => ['nullable', Rule::in(['active', 'pending', 'disabled'])],
+            'search' => ['nullable', 'string', 'max:100'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
 
@@ -72,9 +72,9 @@ class UserController extends Controller
 
         if ($changes !== '') {
             AuditLog::create([
-                'user_id'    => $request->user()->id,
-                'action'     => 'user.updated',
-                'details'    => "User #{$user->id} ({$user->email}) {$changes}",
+                'user_id' => $request->user()->id,
+                'action' => 'user.updated',
+                'details' => "User #{$user->id} ({$user->email}) {$changes}",
                 'ip_address' => $request->ip(),
                 'user_agent' => $request->userAgent(),
             ]);
