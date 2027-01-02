@@ -194,7 +194,7 @@ onMounted(async () => {
         </ul>
 
         <!-- Pagination -->
-        <nav v-if="meta && meta.last_page > 1" class="flex items-center justify-between" aria-label="Pagination">
+        <nav v-if="!loading && meta && meta.last_page > 1" class="flex items-center justify-between" aria-label="Pagination">
             <button type="button" class="btn-secondary" :disabled="meta.current_page === 1" @click="goToPage(meta.current_page - 1)">
                 Previous
             </button>

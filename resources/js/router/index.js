@@ -12,6 +12,7 @@ const routes = [
             { path: '', name: 'dashboard', component: () => import('../views/DashboardView.vue') },
             { path: 'issues', name: 'issues', component: () => import('../views/IssuesView.vue') },
             { path: 'issues/new', name: 'report', component: () => import('../views/ReportIssueView.vue') },
+            { path: 'issues/:id', name: 'issue-detail', component: () => import('../views/IssueDetailView.vue') },
         ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },
