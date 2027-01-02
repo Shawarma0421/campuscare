@@ -10,7 +10,8 @@ const routes = [
         meta: { auth: true },
         children: [
             { path: '', name: 'dashboard', component: () => import('../views/DashboardView.vue') },
-            // More pages (issues, report, admin...) get added here in the next steps
+            { path: 'issues', name: 'issues', component: () => import('../views/IssuesView.vue') },
+            // Report issue and issue detail pages are added in the next groups
         ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },

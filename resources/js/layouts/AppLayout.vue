@@ -8,7 +8,9 @@ const router = useRouter();
 
 // Sidebar links. `roles` controls who sees each one. More links come in later steps.
 const links = [
-    { to: { name: 'dashboard' }, label: 'Dashboard', roles: ['student', 'staff', 'admin'] },
+    { to: '/', label: 'Dashboard', roles: ['student', 'staff', 'admin'] },
+    { to: '/issues', label: 'Issues', roles: ['student', 'staff', 'admin'] },
+    { to: '/issues/new', label: 'Report an issue', roles: ['student', 'staff', 'admin'] },
 ];
 
 const visibleLinks = computed(() => links.filter((link) => link.roles.includes(auth.role)));
@@ -38,8 +40,8 @@ async function logout() {
                     :key="link.label"
                     :to="link.to"
                     class="rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/10"
-                    active-class="bg-white/10 font-medium text-white"
-                >
+                    exact-active-class="bg-white/10 font-medium text-white"                
+                      >
                     {{ link.label }}
                 </RouterLink>
             </nav>
