@@ -11,7 +11,7 @@ const routes = [
         children: [
             { path: '', name: 'dashboard', component: () => import('../views/DashboardView.vue') },
             { path: 'issues', name: 'issues', component: () => import('../views/IssuesView.vue') },
-            // Report issue and issue detail pages are added in the next groups
+            { path: 'issues/new', name: 'report', component: () => import('../views/ReportIssueView.vue') },
         ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },
