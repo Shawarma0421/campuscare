@@ -2,6 +2,5 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// The Vue app handles all pages. API, file and health-check routes are excluded.
+Route::view('/{any?}', 'app')->where('any', '^(?!api|storage|sanctum|up).*$');
