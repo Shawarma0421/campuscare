@@ -27,7 +27,7 @@ class FeedbackController extends Controller
 
         $feedback = $issue->feedback()->create([
             'user_id' => $request->user()->id,
-            'rating'  => $request->validated('rating'),
+            'rating' => $request->validated('rating'),
             'comment' => $request->validated('comment'),
         ]);
 

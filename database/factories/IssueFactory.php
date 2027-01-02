@@ -12,7 +12,7 @@ class IssueFactory extends Factory
 {
     public function definition(): array
     {
-        $status  = fake()->randomElement(Issue::STATUSES);
+        $status = fake()->randomElement(Issue::STATUSES);
         $created = Carbon::instance(fake()->dateTimeBetween('-60 days', 'now'));
 
         $resolvedAt = in_array($status, ['resolved', 'closed'])

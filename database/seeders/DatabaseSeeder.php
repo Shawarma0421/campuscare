@@ -16,16 +16,16 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // ---------- Departments ----------
-        $it    = Department::create(['name' => 'IT Services',              'email' => 'it@campus.edu',           'sla_hours' => 24]);
-        $fac   = Department::create(['name' => 'Facilities & Maintenance', 'email' => 'facilities@campus.edu',   'sla_hours' => 48]);
+        $it = Department::create(['name' => 'IT Services',              'email' => 'it@campus.edu',           'sla_hours' => 24]);
+        $fac = Department::create(['name' => 'Facilities & Maintenance', 'email' => 'facilities@campus.edu',   'sla_hours' => 48]);
         $house = Department::create(['name' => 'Housekeeping',             'email' => 'housekeeping@campus.edu', 'sla_hours' => 72]);
 
         // ---------- Users (password for all = "password") ----------
-        $admin    = $this->makeUser('System Admin',  'admin@campus.edu',    'admin',   null);
-        $ahmed    = $this->makeUser('Ahmed Ali',     'ahmed@campus.edu',    'staff',   $it->id);
-        $sara     = $this->makeUser('Sara Hassan',   'sara@campus.edu',     'staff',   $fac->id);
-        $omar     = $this->makeUser('Omar Yusuf',    'omar@campus.edu',     'staff',   $house->id);
-        $student1 = $this->makeUser('Mahmoud Adam',  'student1@campus.edu', 'student', null);
+        $admin = $this->makeUser('System Admin', 'admin@campus.edu', 'admin', null);
+        $ahmed = $this->makeUser('Ahmed Ali', 'ahmed@campus.edu', 'staff', $it->id);
+        $sara = $this->makeUser('Sara Hassan', 'sara@campus.edu', 'staff', $fac->id);
+        $omar = $this->makeUser('Omar Yusuf', 'omar@campus.edu', 'staff', $house->id);
+        $student1 = $this->makeUser('Mahmoud Adam', 'student1@campus.edu', 'student', null);
         $student2 = $this->makeUser('Aisha Ibrahim', 'student2@campus.edu', 'student', null);
 
         // Department heads
@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
         $categories = collect([
             ['name' => 'Wi-Fi/Network',       'icon' => 'wifi',   'color_code' => '#3B82F6', 'default_priority' => 'high'],
             ['name' => 'Electrical',          'icon' => 'bolt',   'color_code' => '#F59E0B', 'default_priority' => 'high'],
-            ['name' => 'Plumbing',            'icon' => 'droplet','color_code' => '#06B6D4', 'default_priority' => 'medium'],
+            ['name' => 'Plumbing',            'icon' => 'droplet', 'color_code' => '#06B6D4', 'default_priority' => 'medium'],
             ['name' => 'Cleanliness',         'icon' => 'broom',  'color_code' => '#10B981', 'default_priority' => 'low'],
             ['name' => 'Furniture/Equipment', 'icon' => 'chair',  'color_code' => '#8B5CF6', 'default_priority' => 'low'],
             ['name' => 'Safety',              'icon' => 'shield', 'color_code' => '#EF4444', 'default_priority' => 'high'],
@@ -161,8 +161,8 @@ class DatabaseSeeder extends Seeder
 
         // each department mapped to its staff member
         $staffByDept = [
-            $it->id    => $ahmed->id,
-            $fac->id   => $sara->id,
+            $it->id => $ahmed->id,
+            $fac->id => $sara->id,
             $house->id => $omar->id,
         ];
 
@@ -175,6 +175,7 @@ class DatabaseSeeder extends Seeder
                     return [];
                 }
                 $deptId = array_rand($staffByDept);
+
                 return ['department_id' => $deptId, 'assigned_to' => $staffByDept[$deptId]];
             })
             ->create();

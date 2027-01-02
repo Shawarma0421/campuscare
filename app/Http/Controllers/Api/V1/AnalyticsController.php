@@ -20,11 +20,11 @@ class AnalyticsController extends Controller
     public function admin(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'category_id'   => ['nullable', 'integer', 'exists:categories,id'],
+            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'department_id' => ['nullable', 'integer', 'exists:departments,id'],
-            'building'      => ['nullable', 'string', 'max:100'],
-            'from'          => ['nullable', 'date'],
-            'to'            => ['nullable', 'date', 'after_or_equal:from'],
+            'building' => ['nullable', 'string', 'max:100'],
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date', 'after_or_equal:from'],
         ]);
 
         $issues = Issue::query()
@@ -58,16 +58,16 @@ class AnalyticsController extends Controller
         )->count();
 
         return response()->json([
-            'total'              => $issues->count(),
-            'open'               => $open->count(),
-            'completed'          => $completed->count(),
-            'overdue'            => $overdue,
-            'compliant'          => $compliant,
-            'as_of'              => $now->toIso8601String(),
-            'mean_hours'         => $measured->isEmpty() ? null : round($resolutionHours->avg(), 1),
+            'total' => $issues->count(),
+            'open' => $open->count(),
+            'completed' => $completed->count(),
+            'overdue' => $overdue,
+            'compliant' => $compliant,
+            'as_of' => $now->toIso8601String(),
+            'mean_hours' => $measured->isEmpty() ? null : round($resolutionHours->avg(), 1),
             'compliance_percent' => $measured->isEmpty() ? null : round($compliant / $measured->count() * 100, 1),
-            'categories'         => $this->buckets($issues->groupBy(fn (Issue $issue) => $issue->category?->name ?? 'Uncategorised')),
-            'locations'          => $this->buckets($issues->groupBy('location_building')),
+            'categories' => $this->buckets($issues->groupBy(fn (Issue $issue) => $issue->category?->name ?? 'Uncategorised')),
+            'locations' => $this->buckets($issues->groupBy('location_building')),
         ]);
     }
 
@@ -87,9 +87,9 @@ class AnalyticsController extends Controller
         ]);
 
         return response()->json([
-            'page'  => 1,
+            'page' => 1,
             'total' => $data->sum('count'),
-            'data'  => $data->values(),
+            'data' => $data->values(),
         ]);
     }
 
